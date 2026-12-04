@@ -50,7 +50,7 @@ def energy_wavelength(value: float, unity: str) -> float:
     factor = 1.0
     
     # Determine the scaling factor based on the input unit
-    if unity.endswith('eV') or unity.endswith('meV') or unity.endswith('keV'):
+    if unity.endswith(('eV', 'meV', 'keV')):
         prefix = unity[:-2]
         if prefix == "m":
             factor = 1e-3
@@ -63,7 +63,7 @@ def energy_wavelength(value: float, unity: str) -> float:
     elif unity.endswith('A'):
         factor = 1e-10
     else:
-        raise ValueError("Invalid unit provided: {}".format(unity))
+        raise ValueError(f"Invalid unit provided: {unity}")
 
     return PLANCK * LIGHT / CHARGE / (value * factor)
 

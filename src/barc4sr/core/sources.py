@@ -859,14 +859,6 @@ class UndulatorSource(SynchrotronSource):
         """
         return energy_wavelength(self.resonant_wavelength(harmonic=harmonic), "m")
 
-    def power_through_slit(self, *args, **kwargs):
-        """
-        Placeholder for the analytical slit-power estimate.
-        """
-        raise NotImplementedError(
-            "UndulatorSource.power_through_slit() has not been ported yet."
-        )
-
     def _verbose_configuration(self) -> None:
         """
         Print the configured undulator operating point.
